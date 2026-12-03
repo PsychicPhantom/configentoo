@@ -1,9 +1,11 @@
 app-admin/sudo
 app-arch/7zip
+app-crypt/p11-kit
 app-crypt/swtpm
 app-crypt/tpm2-tools
 app-crypt/tpm2-tss
 app-editors/nano
+app-editors/neovim
 app-emulation/dxvk
 app-emulation/libvirt
 app-emulation/protontricks
@@ -21,11 +23,15 @@ app-misc/nnn
 app-portage/gentoolkit
 dev-debug/gdb
 dev-debug/strace
+dev-lang/fasm
 dev-lang/go
 dev-lang/nasm
+dev-lang/python
 dev-lang/python:3.13
+dev-libs/libp11
 dev-libs/libusb
 dev-libs/libusb-compat
+dev-python/pytesseract
 dev-qt/qtbase
 dev-qt/qttools
 dev-util/ccache
@@ -36,7 +42,6 @@ games-util/ProtonUp-Qt
 games-util/gamemode
 games-util/lutris
 games-util/mangohud
-games-util/steam-launcher
 media-fonts/liberation-fonts
 media-gfx/feh
 media-gfx/flameshot
@@ -48,8 +53,8 @@ media-video/simplescreenrecorder
 media-video/wireplumber
 net-im/discord
 net-misc/dhcpcd
-net-misc/localsend-bin
 net-wireless/wpa_supplicant
+sys-apps/fwupd
 sys-apps/xdg-desktop-portal-gtk
 sys-apps/zram-generator
 sys-block/gparted
