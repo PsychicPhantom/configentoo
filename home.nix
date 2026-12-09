@@ -134,7 +134,7 @@ exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
-exec --no-startup-id nm-applet
+# exec --no-startup-id nm-applet
 
 # Rice
 exec --no-startup-id feh --bg-scale ~/Images/Wallpapers/wall.*
@@ -145,13 +145,15 @@ exec --no-startup-id idesk
 exec --no-startup-id xbindkeys
 exec --no-startup-id redshift -O 3500
 exec --no-startup-id ssh-tpm-agent &
-exec --no-startup-id exec sleep 5 && ~/.local/bin/syngentoo
+exec --no-startup-id sleep 5 && ~/.local/bin/syngentoo
 exec_always echo "BRI: $(($(cat /sys/class/backlight/intel_backlight/brightness) * 100 / $(cat /sys/class/backlight/intel_backlight/max_brightness)))%" > /tmp/brightness
 exec --no-startup-id flameshot &
-
+exec --no-startup-id xset s off
+exec --no-startup-id xset -dpms
 # My binds
 bindsym $mod+t exec pcmanfm
 bindsym Print exec flameshot gui
+bindsym $mod+p exec virsh -c qemu:///system start win11 && virt-viewer -c qemu:///system --attach -f win11
 # gui -r | xclip -selection clipboard -t image/png
 bindsym $mod+Print exec flameshot full
 bindsym $mod+backslash exec ~/.local/bin/edit-hm

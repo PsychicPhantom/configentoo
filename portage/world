@@ -11,6 +11,7 @@ app-emulation/libvirt
 app-emulation/protontricks
 app-emulation/qemu
 app-emulation/virt-manager
+app-emulation/virt-viewer
 app-emulation/virtiofsd
 app-emulation/vkd3d-proton
 app-emulation/wine-proton
@@ -36,6 +37,7 @@ dev-qt/qtbase
 dev-qt/qttools
 dev-util/ccache
 dev-util/sccache
+dev-util/tree-sitter-cli
 dev-util/vulkan-tools
 dev-vcs/git
 games-util/ProtonUp-Qt
@@ -45,16 +47,20 @@ games-util/mangohud
 media-fonts/liberation-fonts
 media-gfx/feh
 media-gfx/flameshot
+media-libs/leptonica
 media-libs/libpulse
 media-libs/vulkan-loader
 media-sound/alsa-utils
+media-video/ffmpeg
 media-video/pipewire
 media-video/simplescreenrecorder
 media-video/wireplumber
 net-im/discord
+net-libs/gnutls
 net-misc/dhcpcd
 net-wireless/wpa_supplicant
 sys-apps/fwupd
+sys-apps/usbutils
 sys-apps/xdg-desktop-portal-gtk
 sys-apps/zram-generator
 sys-block/gparted
@@ -75,6 +81,7 @@ virtual/wine
 www-client/firefox
 x11-apps/setxkbmap
 x11-apps/xev
+x11-apps/xinput
 x11-base/xorg-server
 x11-libs/gtk+
 x11-libs/libnotify
@@ -83,7 +90,9 @@ x11-misc/i3status
 x11-misc/numlockx
 x11-misc/pcmanfm
 x11-misc/redshift
+x11-misc/unclutter-xfixes
 x11-misc/xclip
+x11-misc/xdotool
 x11-terms/xterm
 x11-themes/gentoo-xcursors
 x11-themes/xcursor-themes
