@@ -58,6 +58,7 @@ media-video/wireplumber
 net-im/discord
 net-libs/gnutls
 net-misc/dhcpcd
+net-misc/rclone
 net-wireless/wpa_supplicant
 sys-apps/fwupd
 sys-apps/usbutils
