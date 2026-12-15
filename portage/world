@@ -47,6 +47,7 @@ games-util/mangohud
 media-fonts/liberation-fonts
 media-gfx/feh
 media-gfx/flameshot
+media-gfx/maim
 media-libs/leptonica
 media-libs/libpulse
 media-libs/vulkan-loader
