@@ -454,6 +454,7 @@ export TERMINAL=xterm
 alias hms="home-manager switch --flake $HOME/.config/home-manager -b backup"
 export SSH_AUTH_SOCK=$(ssh-tpm-agent --print-socket)
 . "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
+alias torammer='source $HOME/Scripts/Scripts-linux/venv/bin/activate && PYTHONPATH=$HOME/Scripts/Scripts-linux python3 $HOME/Scripts/Scripts-linux/hammer-smart.py'
 # . "$HOME/.bash_profile"
 
 #bright() {
