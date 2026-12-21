@@ -616,6 +616,7 @@ exec swayidle -w timeout 300 'swaylock -f' before-sleep 'swaylock -f'
 exec swaybg -i ~/Images/Wallpapers/wall.jpg -m fill
 # Notifications
 exec dunst
+exec xrdb merge ~/.Xresources
 # Night-light (Wayland equivalent of redshift)
 exec gammastep -O 3500
 exec ssh-tpm-agent
@@ -777,5 +778,26 @@ bar {
 }
 '';
 };
+  home.file.".bash_profile".text = ''
+# /etc/skel/.bash_profile
+
+# This file is sourced by bash for login shells.  The following line
+# runs your .bashrc and is recommended by the bash info pages.
+if [[ -f ~/.bashrc ]] ; then
+        . ~/.bashrc
+fi
+
+if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+  startx
+fi
+
+if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty6" ]; then
+    export XDG_RUNTIME_DIR=/run/user/$(id -u)
+    mkdir -p "$XDG_RUNTIME_DIR"
+    exec sway
+fi
+
+if [ -e /home/psychicphantom/.nix-profile/etc/profile.d/nix.sh ]; then . /home/psychicphantom/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
+'';
 
 }
