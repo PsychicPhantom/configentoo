@@ -44,6 +44,7 @@ games-util/ProtonUp-Qt
 games-util/gamemode
 games-util/lutris
 games-util/mangohud
+gui-wm/sway
 media-fonts/liberation-fonts
 media-gfx/feh
 media-gfx/flameshot
