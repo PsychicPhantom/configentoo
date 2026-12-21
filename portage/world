@@ -36,6 +36,7 @@ dev-libs/libusb-compat
 dev-python/pytesseract
 dev-qt/qtbase
 dev-qt/qttools
+dev-qt/qtwayland
 dev-util/ccache
 dev-util/sccache
 dev-util/tree-sitter-cli
@@ -45,6 +46,7 @@ games-util/ProtonUp-Qt
 games-util/gamemode
 games-util/lutris
 games-util/mangohud
+gui-apps/grim
 gui-wm/sway
 media-fonts/liberation-fonts
 media-gfx/feh
