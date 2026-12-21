@@ -595,4 +595,187 @@ ip6tables -D OUTPUT -j DROP
 '';
     executable = true;
 };
+  xdg.configFile."sway/config" = {
+    text = ''
+# Sway config — migrated from i3
+# Converted from i3-config-wizard output. Trimmed bindings for tools not installed
+# (xss-lock/i3lock, nm-applet, dmenu) and dropped wizard boilerplate comments.
+# See https://github.com/swaywm/sway/wiki and `man 5 sway` for a complete reference.
+
+set $mod Mod4
+
+### Output / display
+# Sway auto-detects outputs; set per-monitor options here if needed, e.g.:
+# output HDMI-A-1 resolution 1920x1080 position 0,0
+font pango:monospace 8
+
+### Autostart
+# Sway's own idle manager — replaces xss-lock+i3lock for screen locking on suspend.
+exec swayidle -w timeout 300 'swaylock -f' before-sleep 'swaylock -f'
+# Wallpaper (swaybg is Wayland-native; feh won't work here)
+exec swaybg -i ~/Images/Wallpapers/wall.jpg -m fill
+# Notifications
+exec dunst
+# Night-light (Wayland equivalent of redshift)
+exec gammastep -O 3500
+exec ssh-tpm-agent
+exec sleep 5 && ~/.local/bin/syngentoo
+# Screenshot tool (flameshot works under Wayland with wlroots backend)
+exec flameshot
+# Idle inhibition / DPMS: sway handles this itself, no xset equivalent needed —
+# use `swayidle` rules above, or set `seat seat0 idle_inhibit` if required.
+exec rclone mount A12:storage/shared ~/A12 --vfs-cache-mode full --daemon
+exec rclone mount M30s:storage/shared ~/M30s --vfs-cache-mode full --daemon
+
+### Backlight brightness → i3status-style status feed
+# "bright" is assumed to be your existing brightness-control script.
+exec_always sh -c 'echo "BRI: $(($(cat /sys/class/backlight/intel_backlight/brightness) * 100 / $(cat /sys/class/backlight/intel_backlight/max_brightness)))%" > /tmp/brightness'
+
+### My binds
+bindsym $mod+t exec pcmanfm
+bindsym Print exec flameshot gui
+bindsym $mod+Print exec flameshot full
+bindsym $mod+p exec virsh -c qemu:///system start win11 && virt-viewer -c qemu:///system --attach -f win11
+bindsym $mod+backslash exec ~/.local/bin/edit-hm
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+bindsym $mod+Shift+backslash exec ~/edit_i3.sh
+bindsym $mod+Shift+s exec ~/.local/bin/syngentoo
+bindsym $mod+d exec vesktop-bin
+bindsym $mod+Shift+i exec sudo netoff 2>/dev/null
+bindsym $mod+i exec sudo neton 2>/dev/null
+
+# Backlight keys — update /tmp/brightness after each change for the status bar
+bindsym XF86MonBrightnessUp exec bright 5 && \
+        sh -c 'echo "BRI: $(($(cat /sys/class/backlight/intel_backlight/brightness) * 100 / $(cat /sys/class/backlight/intel_backlight/max_brightness)))%" > /tmp/brightness' && $refresh_i3status
+bindsym XF86MonBrightnessDown exec bright -5 && \
+        sh -c 'echo "BRI: $(($(cat /sys/class/backlight/intel_backlight/brightness) * 100 / $(cat /sys/class/backlight/intel_backlight/max_brightness)))%" > /tmp/brightness' && $refresh_i3status
+bindsym Shift+XF86MonBrightnessDown exec bright -100 && \
+        sh -c 'echo "BRI: $(($(cat /sys/class/backlight/intel_backlight/brightness) * 100 / $(cat /sys/class/backlight/intel_backlight/max_brightness)))%" > /tmp/brightness' && $refresh_i3status
+
+# Right-click on window background → custom menu (xmenu won't run under Wayland;
+# point this at a wmenu/wofi-based script instead)
+bindsym --whole-window $mod+button3 exec ~/.config/xmenu/menu.sh
+
+### Audio (pactl works identically under Sway)
+set $refresh_i3status killall -SIGUSR1 i3status
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status
+bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
+
+### Drag floating windows with Mouse+$mod
+floating_modifier $mod
+
+# Drag tiling windows by holding titlebar or $mod+click
+tiling_drag enable
+
+# Terminal
+bindsym $mod+Return exec xterm
+
+# Kill focused window
+bindsym $mod+Shift+q kill
+
+# Launcher — i3 example used dmenu/rofi, neither installed; wire this to
+# wmenu/wofi/fuzzel once you pick one:
+# bindsym $mod+d exec wmenu-run
+
+### Focus / move (vim-style + arrows)
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+semicolon focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+l move up
+bindsym $mod+Shift+semicolon move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+### Layout
+bindsym $mod+h split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+### Workspaces
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+### Sway management
+bindsym $mod+Shift+r reload
+# i3-nagbar → swaynagbar; "i3-msg exit" → "swaymsg exit"
+bindsym $mod+Shift+e exec swaynagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+
+### Resize mode
+mode "resize" {
+    bindsym j resize shrink width 10px
+    bindsym k resize grow height 10px
+    bindsym l resize shrink height 10px
+    bindsym semicolon resize grow width 10px
+
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+bindsym $mod+r mode "resize"
+
+### Status bar
+bar {
+    status_command i3status
+    font pango:monospace 14
+    height 30
+}
+'';
+};
+
 }
