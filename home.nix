@@ -799,5 +799,23 @@ fi
 
 if [ -e /home/psychicphantom/.nix-profile/etc/profile.d/nix.sh ]; then . /home/psychicphantom/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
 '';
+  home.file."Scripts/Scripts-linux/battery-sentinel" = {
+    text = ''
+#!/bin/sh
+warned=0
+while sleep 30; do
+        cap=$(cat /sys/class/power_supply/BAT0/capacity)
+        st=$(cat /sys/class/power_supply/BAT0/status)
+        if [ "$st" != Discharging ]; then warned=0; continue; fi
+        if [ "$cap" -le 5 ]; then
+                systemctl hibernate
+        elif [ "cap" -le 10]; && [ "warned" = 0 ]; then
+                notify-send -u critical "Battery $cap%" "Consider plugging in your device"
+                warned=1
+        fi
+done
+'';
+  executable = true;
+};
 
 }
