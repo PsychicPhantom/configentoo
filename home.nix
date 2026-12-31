@@ -152,6 +152,8 @@ exec --no-startup-id xset s off
 exec --no-startup-id xset -dpms
 exec --no-startup-id rclone mount A12:storage/shared ~/A12 --vfs-cache-mode full --daemon
 exec --no-startup-id rclone mount M30s:storage/shared ~/M30s --vfs-cache-mode full --daemon
+exec --no-startup-id ~/Scripts/Scripts-linux/battery-sentinel
+
 # My binds
 bindsym $mod+t exec pcmanfm
 bindsym Print exec flameshot gui
