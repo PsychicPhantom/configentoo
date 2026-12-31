@@ -49,6 +49,9 @@ games-util/mangohud
 gui-apps/grim
 gui-wm/sway
 media-fonts/liberation-fonts
+media-fonts/noto
+media-fonts/noto-cjk
+media-fonts/noto-emoji
 media-gfx/feh
 media-gfx/flameshot
 media-gfx/maim
