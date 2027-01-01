@@ -47,6 +47,7 @@ games-util/gamemode
 games-util/lutris
 games-util/mangohud
 gui-apps/grim
+gui-wm/gamescope
 gui-wm/sway
 media-fonts/liberation-fonts
 media-fonts/noto
