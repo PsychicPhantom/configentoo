@@ -813,6 +813,13 @@ while sleep 30; do
                 systemctl hibernate
         elif [ "$cap" -le 10 ] && [ "$warned" = 0 ]; then
                 notify-send -u critical "Battery $cap%" "Consider plugging in your device"
+		vol=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -o '[0-9]*%' | head -n1)
+                mute=$(pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}')
+                pactl set-sink-mute @DEFAULT_SINK@ 0
+                pactl set-sink-volume @DEFAULT_SINK@ 100%
+                for i in 1 2 3; do paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga; done
+                pactl set-sink-volume @DEFAULT_SINK@ "$vol"
+                pactl set-sink-mute @DEFAULT_SINK@ "$mute"
                 warned=1
         fi
 done
