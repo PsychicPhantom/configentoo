@@ -811,7 +811,7 @@ while sleep 30; do
         if [ "$st" != Discharging ]; then warned=0; continue; fi
         if [ "$cap" -le 5 ]; then
                 systemctl hibernate
-        elif [ "cap" -le 10] && [ "warned" = 0 ]; then
+        elif [ "$cap" -le 10 ] && [ "$warned" = 0 ]; then
                 notify-send -u critical "Battery $cap%" "Consider plugging in your device"
                 warned=1
         fi
